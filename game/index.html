@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letter Loom — weave the clue word</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">🧵 LETTER LOOM</div>
+    <div class="topstats">
+      <span id="stat-round">ROUND 1 / 8</span>
+      <span id="stat-score">SCORE 0</span>
+      <span id="stat-moves">MOVES 0</span>
+    </div>
+  </header>
+
+  <main id="stage">
+    <!-- Title / how-to-play screen -->
+    <section id="screen-title" class="screen">
+      <h1>LETTER LOOM</h1>
+      <p class="tagline">Weave words on five spinning reels.</p>
+      <div class="howto">
+        <h2>HOW TO PLAY</h2>
+        <ol>
+          <li><b>Read the clue.</b> The answer is a 5-letter word.</li>
+          <li><b>Spin or nudge each reel</b> until the middle row spells it. Click a reel to spin it; use ▲ ▼ to nudge one letter at a time.</li>
+          <li><b>Gold locks.</b> A letter in the right place locks in gold and stays put.</li>
+          <li><b>Watch the warmth.</b> The loom tells you how many middle-row letters belong somewhere in the answer — use it to hunt the rest.</li>
+          <li>Solve all 8 words. Fewer moves and less time mean more points.</li>
+        </ol>
+        <p class="twist"><b>The twist:</b> you never type a letter — you weave the word by turning the reels, like threading a loom.</p>
+      </div>
+      <button id="btn-start" class="bigbtn">START WEAVING ▶</button>
+      <p class="keys">Mouse: click reels &amp; arrows &nbsp;·&nbsp; Keyboard: ← → pick a reel, ↑ ↓ nudge, Space spin, Enter next</p>
+      <p class="credit">An original word game · no typing, just weaving</p>
+    </section>
+
+    <!-- Play screen -->
+    <section id="screen-play" class="screen hidden">
+      <div id="clue-box">
+        <div class="clue-label">CLUE</div>
+        <div id="clue-text">—</div>
+      </div>
+      <div id="reels" aria-label="Letter reels"></div>
+      <div id="feedback">
+        <div id="warmth">🔥 Warmth: <b id="warmth-count">0</b> / 5 letters belong in this word</div>
+        <div id="locks">🔒 Locked: <b id="lock-count">0</b> / 5 in the right place</div>
+        <div id="par">Par <b id="par-moves">12</b> moves · <b id="timer">0:00</b></div>
+      </div>
+      <div id="message" role="status">Spin a reel or nudge it into place.</div>
+      <div class="playbtns">
+        <button id="btn-spin-all">SPIN ALL 🎲</button>
+        <button id="btn-hint">HINT 💡 <span id="hints-left">(3)</span></button>
+        <button id="btn-restart-round">RESTART ROUND ↺</button>
+      </div>
+    </section>
+
+    <!-- Round solved overlay -->
+    <section id="screen-solved" class="screen hidden">
+      <h1 id="solved-word">—</h1>
+      <p class="solved-sub">woven in <b id="solved-moves">0</b> moves · <b id="solved-time">0:00</b></p>
+      <p id="solved-points" class="points">+0 points</p>
+      <p id="solved-note" class="note"></p>
+      <button id="btn-next" class="bigbtn">NEXT WORD ▶</button>
+    </section>
+
+    <!-- Final results screen -->
+    <section id="screen-end" class="screen hidden">
+      <h1>🧵 THE TAPESTRY IS DONE</h1>
+      <p class="tagline">You wove all 8 words.</p>
+      <div id="final-stats"></div>
+      <p id="final-rank" class="points"></p>
+      <button id="btn-again" class="bigbtn">WEAVE AGAIN ↺</button>
+    </section>
+  </main>
+
+  <footer id="bottombar">Letter Loom · an original word game · every letter is woven, never typed</footer>
+</div>
+<p id="selftest" aria-hidden="true"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
